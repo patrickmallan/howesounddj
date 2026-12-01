@@ -249,13 +249,23 @@ export async function POST(request: Request) {
     const emailId = resendEmailId(sendResult.data);
     logContact("resend_send_ok", { resend_email_id: emailId });
 
-    if (!isSecondaryInquiry && journeyId && emailId) {
-      const linked = await forwardWebsiteInquiry({
-        journeyId, resendEmailId: emailId, name, partnerName, email, phone,
-        weddingDate, venue, guestCount, servicesNeeded, message,
-        receivedAt: new Date().toISOString(),
-      });
-      logContact("operations_lead_link", { recorded: linked });
+    if (!isSecondaryInquiry && !journeyId) {
+      console.warn("[website-inquiry] missing_journey_id");
+    } else if (!isSecondaryInquiry && journeyId && !emailId) {
+      console.warn("[website-inquiry] missing_email_receipt_id");
+    } else if (!isSecondaryInquiry && journeyId && emailId) {
+      try {
+        const linked = await forwardWebsiteInquiry({
+          journeyId, resendEmailId: emailId, name, partnerName, email, phone,
+          weddingDate, venue, guestCount, servicesNeeded, message,
+          receivedAt: new Date().toISOString(),
+        });
+        logContact("operations_lead_link", { recorded: linked });
+      } catch {
+        // An Operations outage must not turn an accepted operator email into a
+        // visitor retry, which could send the same enquiry twice.
+        console.warn("[website-inquiry] forward_failed");
+      }
     }
 
     logContact("client_auto_reply_send_start");

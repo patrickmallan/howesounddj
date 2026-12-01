@@ -73,4 +73,20 @@ describe("accepted website enquiry to Operations", () => {
     expect(response.status).toBe(502);
     expect(mocks.forward).not.toHaveBeenCalled();
   });
+
+  it("keeps the accepted email successful when Operations is unavailable", async () => {
+    vi.stubEnv("RESEND_API_KEY", "fixture-key");
+    vi.stubEnv("CONTACT_TO_EMAIL", "patrick@example.invalid");
+    vi.stubEnv("CONTACT_FROM_EMAIL", "hello@example.invalid");
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "fixture-secret");
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    mocks.send.mockReset().mockResolvedValue({ data: { id: "email-fixture" }, error: null });
+    mocks.forward.mockReset().mockRejectedValue(new Error("Operations unavailable"));
+    const response = await POST(new Request("https://www.example.invalid/api/contact", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input),
+    }));
+    expect(response.status).toBe(200);
+    expect(mocks.send).toHaveBeenCalledTimes(2);
+  });
 });
