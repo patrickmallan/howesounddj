@@ -31,6 +31,8 @@ export const ANALYTICS_EVENTS = {
   postAvailabilitySuccessView: "post_availability_success_view",
   /** Named proof block visible in post-availability success. */
   postAvailabilityProofView: "post_availability_proof_view",
+  /** Personal listening playlist opened from the successful date-check result. */
+  postAvailabilityPlaylistClick: "post_availability_playlist_click",
   /** Inquiry text-link fallback from post-availability success (full surface only). */
   inquiryFallbackClick: "inquiry_fallback_click",
   /** Edit date from post-availability success state. */

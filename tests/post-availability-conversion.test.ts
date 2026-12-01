@@ -111,7 +111,7 @@ describe("post-availability copy authority (V3 compact plus approved Contact V5 
   it("uses the warmer compact consultation CTA and support copy", () => {
     expect(POST_AVAILABILITY_COMPACT_CTA_LABEL).toBe("Let's Talk About Your Wedding");
     expect(POST_AVAILABILITY_CTA_SUPPORT).toBe(
-      "A relaxed chat about your wedding, your music, and whether it feels right.",
+      "A relaxed 30-minute chat about your wedding, your music, and whether it feels right.",
     );
     expect(POST_AVAILABILITY_COMPACT_HEADLINE_LEAD).toBe("Your date is open.");
     expect(POST_AVAILABILITY_COMPACT_HEADLINE_CONFIRMATION).toBe(
@@ -265,7 +265,7 @@ describe("post-availability final editorial closure (V3.4)", () => {
     expect(success).toMatch(/roleActionFooter/);
     expect(success).toMatch(/buildPostAvailabilityCalendlyUrl/);
     expect(POST_AVAILABILITY_CTA_SUPPORT).toBe(
-      "A relaxed chat about your wedding, your music, and whether it feels right.",
+      "A relaxed 30-minute chat about your wedding, your music, and whether it feels right.",
     );
     expect(POST_AVAILABILITY_COMPACT_CTA_LABEL).toBe("Let's Talk About Your Wedding");
   });
@@ -340,7 +340,7 @@ describe("post-availability final polish and design freeze (V3.5)", () => {
     const success = readSource("src/components/post-availability-success.tsx");
     expect(success).not.toMatch(/Let's see if we're a great fit for each other/);
     expect(POST_AVAILABILITY_CTA_SUPPORT).toBe(
-      "A relaxed chat about your wedding, your music, and whether it feels right.",
+      "A relaxed 30-minute chat about your wedding, your music, and whether it feels right.",
     );
     expect(POST_AVAILABILITY_COMPACT_CTA_LABEL).toBe("Let's Talk About Your Wedding");
     expect(success).toMatch(/buildPostAvailabilityCalendlyUrl/);

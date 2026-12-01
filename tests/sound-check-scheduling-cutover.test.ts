@@ -40,7 +40,7 @@ describe("HSDJ-WEB-SCHEDULING-01 Sound Check public cutover", () => {
     expect(SCHEDULING_PROVIDER).toBe("CALENDLY");
     expect(PUBLIC_SOUND_CHECK_SCHEDULING.purpose).toBe("SOUND_CHECK");
     expect(PUBLIC_SOUND_CHECK_SCHEDULING.label).toBe("Sound Check");
-    expect(PUBLIC_SOUND_CHECK_SCHEDULING.durationMinutes).toBe(45);
+    expect(PUBLIC_SOUND_CHECK_SCHEDULING.durationMinutes).toBe(30);
     expect(PUBLIC_SOUND_CHECK_SCHEDULING.url).toBe(SOUND_CHECK_URL);
     expect(CONSULT_CALENDLY_URL).toBe(SOUND_CHECK_URL);
     expect(PUBLIC_SOUND_CHECK_CTA_LABEL).toBe("Book a Consult");

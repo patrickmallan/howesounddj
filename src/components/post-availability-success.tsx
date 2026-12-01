@@ -42,6 +42,11 @@ import {
   formatAvailabilityTestimonialQuotation,
 } from "@/components/post-availability-success-styles";
 import { formatWeddingDateLong } from "@/lib/format-wedding-date";
+import {
+  PATRICKS_PICKS_DESCRIPTION,
+  PATRICKS_PICKS_TITLE,
+  PATRICKS_PICKS_URL,
+} from "@/config/patricks-picks";
 import { ANALYTICS_EVENTS, consultClickEventParams, trackEvent } from "@/lib/analytics";
 import { buildPostAvailabilityCalendlyUrl } from "@/lib/post-availability-calendly";
 import { postAvailabilityAnalyticsBase } from "@/lib/post-availability-analytics";
@@ -224,6 +229,14 @@ export function PostAvailabilitySuccess({
     onEditDate?.();
   }
 
+  function handlePlaylistClick() {
+    trackEvent(ANALYTICS_EVENTS.postAvailabilityPlaylistClick, {
+      ...postAvailabilityAnalyticsBase(surface, weddingDate, variant),
+      destination: "spotify",
+      playlist: "patricks_picks",
+    });
+  }
+
   const motionProps = reduceMotion
     ? {}
     : {
@@ -334,6 +347,24 @@ export function PostAvailabilitySuccess({
             onClick={handleConsultClick}
           >
             <ControllerButtonFace eyebrow="Press play to" label={ctaLabel} control="play" />
+          </a>
+        </div>
+        <div
+          className="mx-auto mt-5 max-w-md text-center"
+          data-availability-role="playlist"
+        >
+          <p className="text-sm font-semibold text-white/85">{PATRICKS_PICKS_TITLE}</p>
+          <p className="mt-1 text-sm leading-relaxed text-white/60">
+            {PATRICKS_PICKS_DESCRIPTION}
+          </p>
+          <a
+            href={PATRICKS_PICKS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handlePlaylistClick}
+            className="mt-2 inline-flex min-h-11 items-center justify-center text-sm font-semibold text-cyan-200 underline decoration-cyan-300/45 underline-offset-4 transition hover:text-cyan-100 hover:decoration-cyan-200 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+          >
+            Listen on Spotify <span aria-hidden="true" className="ml-1">↗</span>
           </a>
         </div>
         {variant === "full" && onInquiryFallback ? (

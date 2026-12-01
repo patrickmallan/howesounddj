@@ -13,7 +13,7 @@ export const POST_AVAILABILITY_PRIMARY_CTA_LABEL =
 export const POST_AVAILABILITY_COMPACT_CTA_LABEL = "Let's Talk About Your Wedding" as const;
 
 export const POST_AVAILABILITY_CTA_SUPPORT =
-  "A relaxed chat about your wedding, your music, and whether it feels right." as const;
+  "A relaxed 30-minute chat about your wedding, your music, and whether it feels right." as const;
 
 export const POST_AVAILABILITY_FULL_CTA_SUPPORT = "Pick a time that works." as const;
 
@@ -37,7 +37,7 @@ export const POST_AVAILABILITY_COMPACT_HEADLINE_CONFIRMATION =
 
 /** Full contact surface only : one planning-session explanation. */
 export const POST_AVAILABILITY_FULL_PLANNING_SESSION =
-  "Book a 45-minute consult and tell me what you're planning. We'll talk about the wedding, the music, and what working together would look like." as const;
+  "Book a 30-minute consult and tell me what you're planning. We'll talk about the wedding, the music, and what working together would look like." as const;
 
 export function postAvailabilityConfirmedDateLabel(formattedDate: string): string {
   return `${formattedDate} is available`;
