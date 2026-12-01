@@ -4,4 +4,4 @@ export const PATRICKS_PICKS_URL =
 
 export const PATRICKS_PICKS_TITLE = "What I'm Listening To" as const;
 export const PATRICKS_PICKS_DESCRIPTION =
-  "Here's what I've been listening to lately. It's not a wedding setlist; your music starts with you." as const;
+  "My personal rotation, not a wedding setlist. Your night starts with your music." as const;

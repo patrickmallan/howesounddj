@@ -349,12 +349,23 @@ export function PostAvailabilitySuccess({
             <ControllerButtonFace eyebrow="Press play to" label={ctaLabel} control="play" />
           </a>
         </div>
+        {variant === "full" && onInquiryFallback ? (
+          <p className="mt-4 text-center text-sm text-white/60">
+            <button
+              type="button"
+              onClick={handleInquiryFallbackClick}
+              className="font-normal text-white/70 underline decoration-white/30 underline-offset-4 transition hover:text-white/90 hover:decoration-white/60"
+            >
+              {POST_AVAILABILITY_INQUIRY_FALLBACK_LABEL}
+            </button>
+          </p>
+        ) : null}
         <div
-          className="mx-auto mt-5 max-w-md text-center"
+          className="mx-auto mt-4 max-w-md border-t border-white/10 pt-3 text-center"
           data-availability-role="playlist"
         >
           <p className="text-sm font-semibold text-white/85">{PATRICKS_PICKS_TITLE}</p>
-          <p className="mt-1 text-sm leading-relaxed text-white/60">
+          <p className="mt-1 text-xs leading-relaxed text-white/60">
             {PATRICKS_PICKS_DESCRIPTION}
           </p>
           <a
@@ -362,22 +373,12 @@ export function PostAvailabilitySuccess({
             target="_blank"
             rel="noopener noreferrer"
             onClick={handlePlaylistClick}
-            className="mt-2 inline-flex min-h-11 items-center justify-center text-sm font-semibold text-cyan-200 underline decoration-cyan-300/45 underline-offset-4 transition hover:text-cyan-100 hover:decoration-cyan-200 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+            className="mt-1 inline-flex min-h-11 items-center justify-center text-sm font-medium text-cyan-200 underline decoration-cyan-300/45 underline-offset-4 transition hover:text-cyan-100 hover:decoration-cyan-200 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
           >
             Listen on Spotify <span aria-hidden="true" className="ml-1">↗</span>
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
-        {variant === "full" && onInquiryFallback ? (
-          <p className="mt-4 text-center text-sm text-white/45">
-            <button
-              type="button"
-              onClick={handleInquiryFallbackClick}
-              className="font-normal text-white/55 underline decoration-white/20 underline-offset-4 transition hover:text-white/70 hover:decoration-white/35"
-            >
-              {POST_AVAILABILITY_INQUIRY_FALLBACK_LABEL}
-            </button>
-          </p>
-        ) : null}
       </footer>
       {variant === "full" ? proofBlock : null}
     </>
