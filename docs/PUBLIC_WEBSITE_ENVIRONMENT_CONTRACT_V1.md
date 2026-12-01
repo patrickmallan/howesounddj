@@ -16,6 +16,8 @@
 | `HSDJ_OPERATIONS_AVAILABILITY_API_URL` | Availability upstream URL (full path) | Optional (default ops URL) | Optional | Optional | No | Yes | Website deploy config | HSDJ Operations + website release | Yes |
 | `HSDJ_OPERATIONS_API_BASE_URL` | Availability upstream base (alternative to full URL) | Optional | Optional | Optional | No | Yes | Website deploy config | HSDJ Operations + website release | Yes |
 | `RESEND_API_KEY` | Inquiry + availability operator email | Required for email | As needed | As needed | No | Yes | Website / operator | Operator (Resend) | Yes |
+| `WEBSITE_INQUIRY_INGEST_SECRET` | Authenticates server-side website enquiry intake | Required for linked leads | As needed | As needed | No | Yes | HSDJ Operations + website | Joint release | Yes |
+| `HSDJ_OPERATIONS_WEBSITE_INQUIRY_API_URL` | Full Operations enquiry intake URL (alternative to base URL) | Optional | Optional | Optional | No | Yes | Website deploy config | Joint release | Yes |
 | `CONTACT_TO_EMAIL` | Operator inbox | Required for email | As needed | As needed | No | Yes | Operator | Operator | Yes |
 | `CONTACT_FROM_EMAIL` | Verified Resend sender | Required for email | As needed | As needed | No | Yes | Operator | Operator | Yes |
 | `TURNSTILE_SITE_KEY` | Turnstile site key (server + widget) | Required for inquiry | As needed | As needed | No* | Yes | Cloudflare / operator | Operator | Yes |

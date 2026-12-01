@@ -186,6 +186,7 @@ export function ContactAvailabilityForm({ turnstileSiteKey }: { turnstileSiteKey
     }
     setFormStatus("submitting");
     setFormMessage("");
+    const availabilityContext = getPostAvailabilityContext();
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -203,6 +204,7 @@ export function ContactAvailabilityForm({ turnstileSiteKey }: { turnstileSiteKey
           message,
           turnstileToken,
           company: honeypot,
+          journeyId: availabilityContext?.journeyId,
         }),
       });
       let data: ContactApiResponse;
@@ -247,7 +249,6 @@ export function ContactAvailabilityForm({ turnstileSiteKey }: { turnstileSiteKey
         page_path: clientPagePath(),
         ...headlineVariantPayload(),
       });
-      const availabilityContext = getPostAvailabilityContext();
       if (availabilityContext?.journeyId) {
         recordAvailabilityJourneyEvent({ journeyId: availabilityContext.journeyId, eventType: "INQUIRY_SUBMITTED", pagePath: clientPagePath(), surface: FORM_ANALYTICS.surface });
       }

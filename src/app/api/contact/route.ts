@@ -10,6 +10,8 @@ import {
 } from "@/lib/inquiry-email";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 import { isIsolatedPreview } from "@/lib/is-isolated-preview";
+import { isJourneyId } from "@/lib/availability-journey-event";
+import { forwardWebsiteInquiry } from "@/lib/website-inquiry-server";
 import type { ContactApiResponse } from "@/types/contact-api";
 
 export const runtime = "nodejs";
@@ -63,9 +65,9 @@ function getAutoReplyHtml(): string {
 }
 
 function resendEmailId(data: unknown): string | null {
-  return data && typeof data === "object" && "id" in data
-    ? String((data as { id: string }).id)
-    : null;
+  const id = data && typeof data === "object" && "id" in data
+    ? (data as { id: unknown }).id : null;
+  return typeof id === "string" && id.trim() ? id : null;
 }
 
 /** Safe server logs for delivery debugging, never log secrets, tokens, or full PII. */
@@ -128,6 +130,7 @@ export async function POST(request: Request) {
   const servicesNeeded = boundedString(data.servicesNeeded, 500);
   const message = boundedString(data.message, 5000);
   const turnstileToken = boundedString(data.turnstileToken, 4096);
+  const journeyId = isJourneyId(data.journeyId) ? data.journeyId : null;
 
   const fieldErrors: Record<string, string> = {};
   if (formType !== "availability_inquiry" && formType !== "secondary_inquiry") {
@@ -212,6 +215,7 @@ export async function POST(request: Request) {
     message,
     receivedAt,
     inquirySource: isSecondaryInquiry ? "secondary_question" : "availability_led",
+    journeyId: isSecondaryInquiry ? null : journeyId,
   };
 
   logContact("resend_send_start", { inquiry_source: payload.inquirySource ?? "availability_led" });
@@ -244,6 +248,25 @@ export async function POST(request: Request) {
 
     const emailId = resendEmailId(sendResult.data);
     logContact("resend_send_ok", { resend_email_id: emailId });
+
+    if (!isSecondaryInquiry && !journeyId) {
+      console.warn("[website-inquiry] missing_journey_id");
+    } else if (!isSecondaryInquiry && journeyId && !emailId) {
+      console.warn("[website-inquiry] missing_email_receipt_id");
+    } else if (!isSecondaryInquiry && journeyId && emailId) {
+      try {
+        const linked = await forwardWebsiteInquiry({
+          journeyId, resendEmailId: emailId, name, partnerName, email, phone,
+          weddingDate, venue, guestCount, servicesNeeded, message,
+          receivedAt: new Date().toISOString(),
+        });
+        logContact("operations_lead_link", { recorded: linked });
+      } catch {
+        // An Operations outage must not turn an accepted operator email into a
+        // visitor retry, which could send the same enquiry twice.
+        console.warn("[website-inquiry] forward_failed");
+      }
+    }
 
     logContact("client_auto_reply_send_start");
     try {

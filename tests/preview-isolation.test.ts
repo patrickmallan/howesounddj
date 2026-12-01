@@ -5,6 +5,7 @@ const external = vi.hoisted(() => ({
   checkAvailability: vi.fn(),
   notify: vi.fn(),
   forward: vi.fn(),
+  forwardInquiry: vi.fn(),
   verifyTurnstile: vi.fn(),
 }));
 
@@ -22,6 +23,7 @@ vi.mock("@/lib/check-public-availability", () => ({
 }));
 vi.mock("@/lib/availability-notification", () => ({ sendAvailabilityCheckNotification: external.notify }));
 vi.mock("@/lib/availability-journey-server", () => ({ forwardAvailabilityJourney: external.forward }));
+vi.mock("@/lib/website-inquiry-server", () => ({ forwardWebsiteInquiry: external.forwardInquiry }));
 vi.mock("@/lib/turnstile", () => ({ verifyTurnstileToken: external.verifyTurnstile }));
 
 import { POST as checkDate } from "@/app/api/availability/route";
@@ -48,6 +50,7 @@ describe("protected preview isolation", () => {
     expect(external.checkAvailability).not.toHaveBeenCalled();
     expect(external.notify).not.toHaveBeenCalled();
     expect(external.forward).not.toHaveBeenCalled();
+    expect(external.forwardInquiry).not.toHaveBeenCalled();
     expect(external.verifyTurnstile).not.toHaveBeenCalled();
   });
 

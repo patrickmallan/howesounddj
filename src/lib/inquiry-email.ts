@@ -9,6 +9,7 @@ export type InquiryPayload = {
   servicesNeeded: string;
   message: string;
   receivedAt: string;
+  journeyId?: string | null;
   /** Distinguishes availability-led inquiries from the contact page secondary question path. */
   inquirySource?: "availability_led" | "secondary_question";
 };
@@ -34,6 +35,7 @@ export function formatInquiryPlainText(payload: InquiryPayload): string {
   const coreLines = [
     header,
     `Received: ${payload.receivedAt}`,
+    ...(payload.journeyId ? [`Availability journey: ${payload.journeyId}`] : []),
     "",
     `Name: ${payload.name}`,
     `${partnerLineLabel}: ${orDash(payload.partnerName)}`,
@@ -84,7 +86,7 @@ export function formatInquiryHtml(payload: InquiryPayload): string {
         ? "Contact page question (secondary path): Howe Sound DJ"
         : "New inquiry: Howe Sound DJ"
     }</p>
-    <p style="margin:0 0 20px;font-size:13px;color:#737373;">Received: ${escapeHtml(payload.receivedAt)}</p>
+    <p style="margin:0 0 20px;font-size:13px;color:#737373;">Received: ${escapeHtml(payload.receivedAt)}${payload.journeyId ? `<br>Availability journey: ${escapeHtml(payload.journeyId)}` : ""}</p>
     <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">${detailRows}</table>
     <p style="margin:0 0 8px;font-size:13px;color:#525252;">Message</p>
     <div style="font-size:14px;white-space:pre-wrap;border:1px solid #e5e5e5;border-radius:6px;padding:12px;background:#fafafa;">${escapeHtml(
