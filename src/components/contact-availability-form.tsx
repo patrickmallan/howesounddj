@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { PostAvailabilitySuccess, warmAvailabilitySuccess } from "@/components/lazy-availability-success";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Script from "next/script";
 import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics";
@@ -19,12 +19,6 @@ import {
 } from "@/lib/wedding-date-input";
 import type { ContactApiResponse } from "@/types/contact-api";
 import styles from "./contact-availability-form.module.css";
-
-const PostAvailabilitySuccess = dynamic(() =>
-  import("@/components/post-availability-success").then(
-    (module) => module.PostAvailabilitySuccess,
-  ),
-);
 
 function clientPagePath(): string | undefined {
   if (typeof window === "undefined") return undefined;
@@ -349,7 +343,7 @@ export function ContactAvailabilityForm({ turnstileSiteKey }: { turnstileSiteKey
         <div className={styles.datePanel}>
           <p className={styles.dateLabel}>Your wedding date</p>
           <div className={styles.controls}>
-            <div className={styles.dateInputs} aria-label="Wedding date">
+            <div className={styles.dateInputs} aria-label="Wedding date" onFocus={warmAvailabilitySuccess}>
               <input
                 ref={yearRef}
                 id="wedding-date-year"

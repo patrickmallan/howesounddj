@@ -22,53 +22,38 @@ export function AmbientDanceMontage({
     const video = videoRef.current;
     if (!video) return;
 
-    const source = video.querySelector("source");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const syncPlayback = () => {
+      if (!visible || document.hidden || reducedMotion.matches) {
+        video.pause();
+        return;
+      }
+      if (!video.hasAttribute("src")) video.src = videoSrc;
+      void video.play().catch(() => undefined);
+    };
+
+    // Give the still a head start. The much larger movie waits for visibility.
+    const prepare = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
       video.poster = posterSrc;
-      return;
-    }
-
-    const isVisible = () => {
-      const bounds = video.getBoundingClientRect();
-      return bounds.bottom > 0 && bounds.top < window.innerHeight && !document.hidden;
-    };
-    const playIfVisible = () => {
-      if (source?.getAttribute("src") && isVisible()) void video.play().catch(() => undefined);
-    };
-    const prepare = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        video.poster = posterSrc;
-        if (source) {
-          source.src = videoSrc;
-          video.load();
-          playIfVisible();
-        }
-        prepare.disconnect();
-      },
-      { rootMargin: "300px 0px" },
-    );
+      prepare.disconnect();
+    }, { rootMargin: "1100px 0px" });
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !video.poster) video.poster = posterSrc;
+      syncPlayback();
+    });
     prepare.observe(video);
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && source?.src) {
-          playIfVisible();
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: 0.2 },
-    );
-
     observer.observe(video);
-    video.addEventListener("canplay", playIfVisible);
-    document.addEventListener("visibilitychange", playIfVisible);
+    reducedMotion.addEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
     return () => {
       prepare.disconnect();
       observer.disconnect();
-      video.removeEventListener("canplay", playIfVisible);
-      document.removeEventListener("visibilitychange", playIfVisible);
+      reducedMotion.removeEventListener("change", syncPlayback);
+      document.removeEventListener("visibilitychange", syncPlayback);
+      video.pause();
     };
   }, [posterSrc, videoSrc]);
 
@@ -82,9 +67,7 @@ export function AmbientDanceMontage({
         preload="none"
         aria-hidden="true"
         tabIndex={-1}
-      >
-        <source type="video/mp4" />
-      </video>
+      />
       <div className={logoClassName} aria-hidden="true">
         <span data-video-overlay-mountains>
           <Image src="/images/logo/elements/hsdj-mountain-backdrop-v5.svg" alt="" fill sizes="(max-width: 700px) 100vw, 1240px" />

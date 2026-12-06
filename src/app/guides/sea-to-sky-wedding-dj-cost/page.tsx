@@ -71,7 +71,8 @@ function CostSection({ eyebrow, title, children, variant }: {
 }
 
 export default function SeaToSkyWeddingDjCostPage() {
-  ReactDOM.preload("/images/hsdj-redesign/new-editorial/cost-guide-hero-mobile-v1.webp", {
+  ReactDOM.preload("/images/hsdj-redesign/new-editorial/cost-guide-hero-mobile-v1.avif", {
+    type: "image/avif",
     as: "image",
     media: "(max-width: 800px)",
     fetchPriority: "high",

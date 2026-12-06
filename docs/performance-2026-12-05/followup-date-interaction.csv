@@ -1,0 +1,5 @@
+profile,build,panel_ms_runs,success_after_click_ms_runs,panel_median_ms,success_median_ms
+mobile,original,1070|1121|1066,509|449|401,1070,449
+mobile,final_deferred_css,442|322|381,1012|563|559,381,563
+desktop,original,369|331|375,470|554|480,369,480
+desktop,final_deferred_css,291|126|276,1101|1013|1054,276,1054

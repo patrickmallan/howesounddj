@@ -14,7 +14,7 @@ const pageTitle = "Squamish & Sea-to-Sky Wedding DJ Reviews";
 const pageDescription =
   "Read what couples said about planning with Patrick, the full wedding day, and the dance floor with Howe Sound DJ.";
 
-const heroImageCommon = { alt: "", sizes: "100vw", quality: 84, loading: "eager", fetchPriority: "high" } as const;
+const heroImageCommon = { alt: "", sizes: "100vw", quality: 90, loading: "eager", fetchPriority: "high" } as const;
 const {
   props: { srcSet: desktopHeroSrcSet },
 } = getImageProps({
@@ -27,6 +27,7 @@ const {
   props: { srcSet: mobileHeroSrcSet, ...mobileHeroProps },
 } = getImageProps({
   ...heroImageCommon,
+  quality: 75,
   src: "/images/hsdj-redesign/reviews/reviews-hero-love-notes-mobile-v1.webp",
   width: 1024,
   height: 1536,

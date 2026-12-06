@@ -1,3 +1,13 @@
+/* Reuse one full-resolution texture across the panels. Older browsers keep the WebP. */
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  .page {
+    --wedding-night-controller-wrap: image-set(
+      url("/images/hsdj-redesign/reviews/wedding-night-controller-wrap-v2-optimized.avif") type("image/avif"),
+      url("/images/hsdj-redesign/reviews/wedding-night-controller-wrap-v2-optimized.webp") type("image/webp")
+    );
+  }
+}
+
 .page {
   --ink: #101413;
   --paper: #fff;
@@ -662,7 +672,7 @@
 
 /* Printed paint wrap: the same blue, lime and yellow artwork covers the case and both work surfaces. */
 .firstSceneInner {
-  background: url("/images/hsdj-redesign/reviews/wedding-night-controller-wrap-v2-optimized.webp") center / cover no-repeat, #092660;
+  background: var(--wedding-night-controller-wrap, url("/images/hsdj-redesign/reviews/wedding-night-controller-wrap-v2-optimized.webp")) center / cover no-repeat, #092660;
   border-color: #3877a4;
   border-top-color: #d6eb18;
   box-shadow: 0 6px 0 #090b10, 0 28px 70px #000c, inset 0 0 0 2px #60deec73;
@@ -677,7 +687,7 @@
 .deckBrand { font-size: clamp(.8rem, 1.05vw, 1rem); text-shadow: 2px 2px #082c70; }
 .deckBrand b { color: #5de9e2; }
 .platterBay, .screenBay {
-  background: linear-gradient(#06132666, #07163180), url("/images/hsdj-redesign/reviews/wedding-night-controller-wrap-v2-optimized.webp") center / cover no-repeat;
+  background: linear-gradient(#06132666, #07163180), var(--wedding-night-controller-wrap, url("/images/hsdj-redesign/reviews/wedding-night-controller-wrap-v2-optimized.webp")) center / cover no-repeat;
   border-color: #69b7c9;
   box-shadow: inset 0 0 0 3px #10334d, inset 0 2px 8px #0009, 0 3px 0 #06080e;
 }

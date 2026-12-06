@@ -81,11 +81,11 @@ for (const story of stories) {
       expect(consoleErrors).toEqual([]);
       expect(pageErrors).toEqual([]);
       expect(failedRequests).toEqual([]);
-      // Matrix-title SVG glyphs are intentional; the non-glyph DOM still has a cap.
-      expect(initial.nodes - initial.uses).toBeLessThanOrEqual(650);
-      expect(afterScroll.nodes - afterScroll.uses).toBeLessThanOrEqual(950);
-      expect(initial.uses).toBeGreaterThan(1_000);
-      expect(initial.uses).toBeLessThan(3_500);
+      expect(initial.nodes).toBeLessThanOrEqual(650);
+      expect(afterScroll.nodes).toBeLessThanOrEqual(950);
+      expect(initial.uses).toBe(0);
+      await expect(page.locator('h1 img[src^="/images/page-heading/"]')).toHaveJSProperty("complete", true);
+      expect(await page.locator("h1 img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
       expect(initial.bytes).toBeLessThanOrEqual(story.initialBudget);
       expect(afterScroll.bytes).toBeLessThanOrEqual(story.totalBudget);
       expect(initial.routeRequests).toEqual([story.route]);

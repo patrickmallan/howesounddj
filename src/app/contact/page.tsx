@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { ContactAvailabilityForm } from "@/components/contact-availability-form";
 import { ContactMessageDrawer } from "@/components/contact-message-drawer";
 import { ResponsiveAmbientDanceMontage } from "@/components/responsive-ambient-dance-montage";
@@ -30,6 +31,14 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const siteKey = turnstileSiteKey();
+  // Match the CSS background breakpoint so the browser can discover the
+  // correct stage artwork before the stylesheet finishes downloading.
+  preload("/images/hsdj-redesign/contact/mixer-wedding-floor-art-v1-mobile-optimized.webp", {
+    as: "image", media: "(max-width: 760px)", fetchPriority: "high",
+  });
+  preload("/images/hsdj-redesign/contact/mixer-wedding-floor-art-v1-desktop-optimized.webp", {
+    as: "image", media: "(width > 760px)", fetchPriority: "high",
+  });
 
   return (
     <main className={`${styles.page} hsdj-interior hsdj-contact-page`}>

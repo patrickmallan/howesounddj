@@ -911,6 +911,17 @@ body {
 
 .hsdj-availability-result--success [data-availability-role="action"] { padding-top: 1rem; background: transparent; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hsdj-availability-success-arrive {
+    animation: hsdj-availability-success-arrive .25s cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
+@keyframes hsdj-availability-success-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .hsdj-availability-result--success [data-availability-role="primary-cta"],
 .hsdj-result-primary,
 .hsdj-result-secondary {

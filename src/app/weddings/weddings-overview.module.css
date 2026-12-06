@@ -38,6 +38,10 @@
   z-index: -2;
   inset: 0;
   background: url('/images/hsdj-redesign/afterparty/wedding-night-collage-optimized.webp') center / cover;
+  background-image: image-set(
+    url('/images/hsdj-redesign/afterparty/wedding-night-collage-optimized.avif') type('image/avif'),
+    url('/images/hsdj-redesign/afterparty/wedding-night-collage-optimized.webp') type('image/webp')
+  );
   opacity: .68;
 }
 
@@ -260,7 +264,7 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: start;
-  gap: .15rem;
+  gap: 1.75rem .15rem;
   margin-top: 1.3rem;
 }
 .truthComposition > * { min-width: 0; }
@@ -373,7 +377,7 @@
 .danceEditScreen p { max-width: 16ch; color: #79f3f2; font-size: clamp(2rem, 2.5vw, 2.85rem); }
 .danceEditScreen > span { max-width: 39ch; }
 
-.allInCard { grid-column: 9 / 13; grid-row: 3; margin: -.6rem 0 0 .2rem; padding: 1.2rem 1.3rem; color: #121719; background: #e7f041; box-shadow: 7px 8px 0 #eb266e; transform: rotate(-2deg); }
+.allInCard { grid-column: 9 / 13; grid-row: 3; margin: .2rem 0 0 .2rem; padding: 1.2rem 1.3rem; color: #121719; background: #e7f041; box-shadow: 7px 8px 0 #eb266e; transform: rotate(-2deg); }
 .allInCard p { max-width: 12ch; font-size: clamp(2rem, 2.5vw, 2.85rem); }
 .allInCard > span { max-width: 36ch; }
 

@@ -75,9 +75,10 @@ for (const viewport of viewports) {
     expect(failedRequests).toEqual([]);
     expect(initialRoutes).toEqual([]);
     expect([...routeRequests]).toEqual([]);
-    expect(initial.nodes - initial.uses).toBeLessThanOrEqual(650);
-    expect(initial.uses).toBeGreaterThan(1_000);
-    expect(initial.uses).toBeLessThan(2_000);
+    expect(initial.nodes).toBeLessThanOrEqual(650);
+    expect(initial.uses).toBe(0);
+    await expect(page.locator('h1 img[src^="/images/page-heading/"]')).toHaveJSProperty("complete", true);
+    expect(await page.locator("h1 img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     expect(initial.bytes).toBeLessThanOrEqual(viewport.initialBudget);
     expect(afterScroll.bytes).toBeLessThanOrEqual(viewport.totalBudget);
     // Preload is deliberately disabled; playback is separately tested when visible.

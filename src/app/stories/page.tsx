@@ -269,7 +269,7 @@ export default function StoriesHubPage() {
           {stories.map((story) => (
             <article key={story.slug} className="contact-sheet-frame">
               <div className="contact-sheet-photo">
-                <Image src={story.image} alt={story.alt} fill loading="eager" fetchPriority="low" sizes="(max-width: 800px) 100vw, 65vw" />
+                <Image src={story.image} alt={story.alt} fill loading="lazy" fetchPriority="low" sizes="(max-width: 800px) 100vw, 65vw" />
               </div>
               <div className="contact-sheet-caption">
                 <h3>{story.title}</h3>

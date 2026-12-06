@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { DeferredArt } from "@/components/deferred-art";
 import { MeterMatrixHeading } from "@/components/meter-matrix-heading";
 import styles from "./weddings-overview.module.css";
@@ -48,6 +49,11 @@ const stages = [
 ];
 
 export default function WeddingsPage() {
+  // The full-bleed hero background is the mobile LCP. CSS discovers it after
+  // the stylesheet; start its request with the opening document instead.
+  preload("/images/hsdj-redesign/afterparty/wedding-night-collage-optimized.avif", {
+    as: "image", type: "image/avif", fetchPriority: "high",
+  });
   return (
     <main className={styles.page}>
       <section className={styles.hero} aria-labelledby="weddings-title">

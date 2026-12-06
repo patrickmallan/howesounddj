@@ -288,11 +288,20 @@
 }
 .cost-guide-cta__actions { max-width: 39rem; margin-top: 2rem; }
 
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  .cost-guide-hero {
+    --cost-mobile-art: image-set(
+      url("/images/hsdj-redesign/new-editorial/cost-guide-hero-mobile-v1.avif") type("image/avif"),
+      url("/images/hsdj-redesign/new-editorial/cost-guide-hero-mobile-v1.webp") type("image/webp")
+    );
+  }
+}
+
 @media (max-width: 800px) {
   .cost-guide-hero {
     background:
       linear-gradient(180deg, transparent 0 30%, #07111b6b 45%, #07111bea 66%, #07111b 100%),
-      url('/images/hsdj-redesign/new-editorial/cost-guide-hero-mobile-v1.webp') center top / 100% auto no-repeat,
+      var(--cost-mobile-art, url('/images/hsdj-redesign/new-editorial/cost-guide-hero-mobile-v1.webp')) center top / 100% auto no-repeat,
       #07111b;
   }
   .cost-guide-hero__inner {

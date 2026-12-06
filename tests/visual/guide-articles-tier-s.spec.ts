@@ -81,12 +81,11 @@ for (const guide of guides) {
       expect(consoleErrors).toEqual([]);
       expect(pageErrors).toEqual([]);
       expect(failedRequests).toEqual([]);
-      // The approved matrix lettering adds thousands of tiny SVG <use> glyphs.
-      // Guard structural DOM growth separately without treating brand type as a leak.
-      expect(initial.nodes - initial.decorativeGlyphs).toBeLessThanOrEqual(650);
-      expect(afterScroll.nodes - afterScroll.decorativeGlyphs).toBeLessThanOrEqual(1_050);
-      expect(initial.decorativeGlyphs).toBeGreaterThan(1_000);
-      expect(initial.decorativeGlyphs).toBeLessThan(4_000);
+      expect(initial.nodes).toBeLessThanOrEqual(650);
+      expect(afterScroll.nodes).toBeLessThanOrEqual(1_050);
+      expect(initial.decorativeGlyphs).toBe(0);
+      await expect(page.locator('h1 img[src^="/images/page-heading/"]')).toHaveJSProperty("complete", true);
+      expect(await page.locator("h1 img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
       expect(initial.bytes).toBeLessThanOrEqual(guide.initialBudget);
       expect(afterScroll.bytes).toBeLessThanOrEqual(guide.totalBudget);
       expect(initial.routeRequests).toEqual([guide.route]);

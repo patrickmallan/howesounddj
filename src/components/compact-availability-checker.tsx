@@ -7,7 +7,7 @@ import {
   availabilityCheckingButtonLabel,
 } from "@/components/availability-checking-state";
 import { PostAvailabilityOutcome } from "@/components/post-availability-outcome";
-import { PostAvailabilitySuccess } from "@/components/post-availability-success";
+import { PostAvailabilitySuccess, warmAvailabilitySuccess } from "@/components/lazy-availability-success";
 import { useWeddingDateInput } from "@/hooks/use-wedding-date-input";
 import { runAvailabilityCheck } from "@/lib/availability-check-client";
 import { clearPostAvailabilityContext } from "@/lib/post-availability-context";
@@ -51,6 +51,7 @@ export function CompactAvailabilityChecker({ onReady, idPrefix = "header-avail" 
   });
 
   useEffect(() => {
+    warmAvailabilitySuccess();
     date.focusYear();
     onReady?.();
     // Focus once when the panel opens.

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useCassetteArt } from "@/hooks/use-cassette-art";
 import {
   BookConsultTrackedLink,
   bookConsultOutlineButtonClassName,
@@ -49,25 +49,7 @@ export default function CTADuo({
   bookSurface = "page_cta",
   checkSurface = "page_cta",
 }: Props) {
-  const machineRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const machine = machineRef.current;
-    if (!machine) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          machine.dataset.artReady = "true";
-          machine.dataset.motionActive = "true";
-          return;
-        }
-        delete machine.dataset.motionActive;
-      },
-      { rootMargin: "300px 0px" },
-    );
-    observer.observe(machine);
-    return () => observer.disconnect();
-  }, []);
+  const machineRef = useCassetteArt();
 
   return (
     <div ref={machineRef} className={`${styles.machine} ${className}`.trim()}>

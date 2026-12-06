@@ -680,7 +680,7 @@ export function SiteFooter() {
   };
   return (
     <footer ref={footerRef} className={`hsdj-site-footer mt-auto${isHomepage ? " hsdj-site-footer--home" : ""}`}>
-      <DeferredArt className="hsdj-site-footer__collage" desktopSrc="/images/hsdj-redesign/footer/footer-dj-mixer-collage-v2-optimized.webp" />
+      <DeferredArt className="hsdj-site-footer__collage" desktopSrc="/images/hsdj-redesign/footer/footer-dj-mixer-collage-v2-optimized.webp" leadPx={650} />
       <div className="hsdj-site-footer__inner mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 text-sm lg:px-8">
         <div className="hsdj-site-footer__brand">
           <span className="hsdj-site-footer__eyebrow">Squamish, BC</span>

@@ -208,6 +208,9 @@ export function HeadingLetterFlashController() {
     scan();
     const mutation = new MutationObserver((records) => {
       records.forEach((record) => {
+        // Our own letter wrapping inserts a span per word. Those spans
+        // cannot contain another heading, so skip the subtree scans.
+        if (record.target instanceof Element && record.target.closest("h2")) return;
         record.removedNodes.forEach((node) => {
           if (node instanceof Element) unscan(node);
         });

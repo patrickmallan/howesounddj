@@ -10,7 +10,6 @@ import { JsonLd } from "@/components/json-ld";
 import { LivingVUMeter } from "@/components/living-vu-meter";
 import { NightMixFader } from "@/components/night-mix-fader";
 import { ReviewDeck } from "@/components/review-deck";
-import { ReviewBackdropArt } from "@/components/review-backdrop-art";
 import { ResponsiveAmbientDanceMontage } from "@/components/responsive-ambient-dance-montage";
 import { HOMEPAGE_TITLE, SITE_ORIGIN } from "@/config/site-brand";
 import { CANONICAL_REVIEWS, HOMEPAGE_FEATURED_REVIEW_IDS } from "@/config/reviews";
@@ -55,14 +54,14 @@ export default async function HoweSoundDJHomepage() {
       <HomepageWelcome />
 
       <section className={`${styles.chapter} ${styles.build}`} id="night" aria-labelledby="build-heading">
-        <DeferredArt className={styles.buildDeck} desktopSrc="/images/hsdj-redesign/wedding-story/night-section-art-v1-optimized.webp" mobileSrc="/images/hsdj-redesign/wedding-story/night-section-art-mobile-v1-optimized.webp" />
+        <DeferredArt className={styles.buildDeck} desktopSrc="/images/hsdj-redesign/wedding-story/night-section-art-v1-optimized.webp" mobileSrc="/images/hsdj-redesign/wedding-story/night-section-art-mobile-v1-optimized.webp" warmOnLoad />
         <header className={styles.buildHeading}><p>From ceremony to dance floor</p><h2 id="build-heading" className="hsdj-meter--paper"><span>The music changes</span>{" "}<strong>throughout the day.</strong></h2></header>
         <div className={styles.nightFader}><NightMixFader /></div>
       </section>
 
       <section id="reviews" data-testid="home-venues-band" className={`${styles.chapter} ${styles.remembers}`} aria-labelledby="remembers-heading">
         <DeferredArt className={styles.remembersDeck} desktopSrc="/images/hsdj-redesign/afterparty/wedding-night-collage-optimized.webp" />
-        <ReviewBackdropArt />
+        <DeferredArt className={styles.remembersArt} desktopSrc="/images/hsdj-redesign/wedding-story/review-couples-collage-v1.webp" sizes="(max-width: 700px) 92vw, 40vw" />
         <header className={styles.remembersHeading}><h2 id="remembers-heading" className="hsdj-meter--after-dark">What couples said after the last song.</h2></header>
         <p className={styles.reviewInstruction}>Turn it up.<br /><b>These people were actually there.</b></p>
         <div className={styles.reviewDeck}><ReviewDeck reviews={reviews} /></div>

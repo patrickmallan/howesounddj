@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, type MouseEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   POST_AVAILABILITY_COMPACT_CTA_LABEL,
   POST_AVAILABILITY_COMPACT_HEADLINE_CONFIRMATION,
@@ -102,7 +101,6 @@ export function PostAvailabilitySuccess({
   onEditDate,
   className = "",
 }: Props) {
-  const reduceMotion = useReducedMotion();
   const proofViewTracked = useRef(false);
   const ctaViewTracked = useRef(false);
   const successViewTracked = useRef(false);
@@ -236,14 +234,6 @@ export function PostAvailabilitySuccess({
       playlist: "patricks_picks",
     });
   }
-
-  const motionProps = reduceMotion
-    ? {}
-    : {
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] as const },
-      };
 
   const ctaLabel =
     variant === "compact" ? POST_AVAILABILITY_COMPACT_CTA_LABEL : POST_AVAILABILITY_PRIMARY_CTA_LABEL;
@@ -386,25 +376,23 @@ export function PostAvailabilitySuccess({
 
   if (variant === "compact") {
     return (
-      <motion.div
-        {...motionProps}
-        className={`flex min-h-0 flex-1 flex-col ${className}`.trim()}
+      <div
+        className={`hsdj-availability-success-arrive flex min-h-0 flex-1 flex-col ${className}`.trim()}
         role="region"
         aria-labelledby={`post-availability-success-heading-${variant}`}
       >
         {bodyContent}
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div
-      {...motionProps}
-      className={`flex flex-col rounded-[1.5rem] border border-amber-400/20 bg-amber-950/20 p-6 lg:p-8 ${className}`.trim()}
+    <div
+      className={`hsdj-availability-success-arrive flex flex-col rounded-[1.5rem] border border-amber-400/20 bg-amber-950/20 p-6 lg:p-8 ${className}`.trim()}
       role="region"
       aria-labelledby={`post-availability-success-heading-${variant}`}
     >
       {bodyContent}
-    </motion.div>
+    </div>
   );
 }

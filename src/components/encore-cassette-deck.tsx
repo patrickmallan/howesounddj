@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCassetteArt } from "@/hooks/use-cassette-art";
 import Image from "next/image";
 import { BookConsultTrackedLink } from "@/components/book-consult-tracked-link";
 import { CheckAvailabilityTrackedLink } from "@/components/check-availability-tracked-link";
@@ -31,37 +31,7 @@ function TransportLights() {
 }
 
 export function EncoreCassetteDeck() {
-  const machine = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const element = machine.current;
-    if (!element || typeof IntersectionObserver === "undefined") {
-      element?.setAttribute("data-art-ready", "true");
-      element?.setAttribute("data-motion-active", "true");
-      return;
-    }
-
-    const artObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          element.setAttribute("data-art-ready", "true");
-          artObserver.disconnect();
-        }
-      },
-      { rootMargin: "300px 0px" },
-    );
-    const motionObserver = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) element.setAttribute("data-motion-active", "true");
-      else element.removeAttribute("data-motion-active");
-    });
-
-    artObserver.observe(element);
-    motionObserver.observe(element);
-    return () => {
-      artObserver.disconnect();
-      motionObserver.disconnect();
-    };
-  }, []);
+  const machine = useCassetteArt();
 
   return (
     <div ref={machine} className={styles.machine}>
@@ -70,7 +40,7 @@ export function EncoreCassetteDeck() {
         <div className={styles.topline}>
           <span className={styles.brandGroup}>
             <span className={styles.powerIndicator}><i /> POWER</span>
-            <Image className={styles.brandMascot} src="/images/hsdj-redesign/cassette/hsdj-sasquatch-pointing-mark-v1.webp" alt="" width={1145} height={1374} aria-hidden="true" />
+            <Image className={styles.brandMascot} src="/images/hsdj-redesign/cassette/hsdj-sasquatch-pointing-mark-v1.webp" alt="" width={1145} height={1374} sizes="37px" aria-hidden="true" />
             <span className={styles.manufacturer}>HOWE SOUND <b>WEDDING DJ</b></span>
           </span>
           <span className={styles.ready}><i /> READY</span>

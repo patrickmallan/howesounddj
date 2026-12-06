@@ -29,7 +29,7 @@ test("Packages keeps its mixer-collage hero and defers the footer copy", async (
   await expect(heroArtwork).toBeVisible();
   const footerArtwork = page.locator(".hsdj-site-footer__collage");
   await footerArtwork.scrollIntoViewIfNeeded();
-  await expect(footerArtwork.locator("img")).toHaveAttribute("loading", "lazy");
+  await expect(footerArtwork.locator("img")).toHaveAttribute("loading", "eager");
 });
 
 test("Squamish prioritizes its visible hero collage once", async ({ page }) => {

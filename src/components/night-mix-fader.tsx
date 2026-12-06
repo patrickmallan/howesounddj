@@ -138,6 +138,15 @@ export function NightMixFader() {
     const spectrum = spectrumRef.current;
     if (!spectrum) return;
     const bars = Array.from(spectrum.querySelectorAll<HTMLElement>("i"));
+    // The frequency weights are fixed for the lifetime of the spectrum.
+    const bands = bars.map((_, index) => {
+      const frequency = index / Math.max(1, bars.length - 1);
+      const low = Math.exp(-Math.pow((frequency - .1) / .18, 2));
+      const lowMid = Math.exp(-Math.pow((frequency - .34) / .24, 2));
+      const presence = Math.exp(-Math.pow((frequency - .62) / .25, 2));
+      const air = Math.exp(-Math.pow((frequency - .9) / .19, 2));
+      return { frequency, low, lowMid, presence, air };
+    });
     const current = bars.map(() => .08);
     const peaks = bars.map(() => .1);
     const peakHoldUntil = bars.map(() => 0);
@@ -174,11 +183,7 @@ export function NightMixFader() {
       }
 
       bars.forEach((bar, index) => {
-        const frequency = index / Math.max(1, bars.length - 1);
-        const low = Math.exp(-Math.pow((frequency - .1) / .18, 2));
-        const lowMid = Math.exp(-Math.pow((frequency - .34) / .24, 2));
-        const presence = Math.exp(-Math.pow((frequency - .62) / .25, 2));
-        const air = Math.exp(-Math.pow((frequency - .9) / .19, 2));
+        const { frequency, low, lowMid, presence, air } = bands[index];
         const musicalRipple = .5 + .5 * Math.sin(beats * 2.1 + index * .58);
         const profile = stage.spectrum;
         const quietLift = .105 + Math.sqrt(profile.energy) * .085;

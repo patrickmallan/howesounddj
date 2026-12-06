@@ -1,3 +1,6 @@
+import Image from "next/image";
+import { PAGE_HEADING_ART } from "@/config/page-heading-art";
+import styles from "./fixture-lens-heading.module.css";
 import { FixtureLensHeading } from "./fixture-lens-heading";
 
 export const METER_MATRIX_PATTERNS: Record<string, readonly string[]> = {
@@ -76,6 +79,19 @@ function balanceHeading(text: string, target = 20) {
 
 export function MeterMatrixHeading({ text, lines = [text], className, id }: Props) {
   const fixtureLines = lines.length > 1 ? lines : balanceHeading(text);
+  const art = PAGE_HEADING_ART[fixtureLines.join("\n")];
+  if (art) {
+    return (
+      <h1
+        id={id}
+        className={`${styles.heading} ${className ?? ""}`.trim()}
+        style={{ aspectRatio: art.width + " / " + art.height, maxWidth: "100%", width: "100%" }}
+      >
+        <span className={styles.semanticText}>{text}</span>
+        <Image className={styles.rig} src={art.src} alt="" aria-hidden="true" fill unoptimized preload />
+      </h1>
+    );
+  }
   return (
     <FixtureLensHeading id={id} text={text} lines={fixtureLines} className={className} />
   );

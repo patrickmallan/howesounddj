@@ -75,10 +75,10 @@ for (const viewport of viewports) {
     expect(failedRequests).toEqual([]);
     expect(initialRoutes).toEqual([]);
     expect([...routeRequests]).toEqual([]);
-    // Matrix billboard glyphs are intentional SVG <use> nodes, not layout growth.
-    expect(initial.nodes - initial.uses).toBeLessThanOrEqual(600);
-    expect(initial.uses).toBeGreaterThan(1_000);
-    expect(initial.uses).toBeLessThan(3_000);
+    expect(initial.nodes).toBeLessThanOrEqual(600);
+    expect(initial.uses).toBe(0);
+    await expect(page.locator('h1 img[src^="/images/page-heading/"]')).toHaveJSProperty("complete", true);
+    expect(await page.locator("h1 img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     expect(initial.bytes).toBeLessThanOrEqual(viewport.initialBudget);
     expect(afterScroll.bytes).toBeLessThanOrEqual(viewport.totalBudget);
     expect(afterScroll.urls.some((url) => url.includes("guides-turntable-deck"))).toBe(true);

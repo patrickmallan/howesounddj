@@ -1,0 +1,3 @@
+profile,build,statuses,lcp_ms_runs,fcp_ms_runs,long_task_blocking_ms_runs,transfer_kib_runs,lcp_median_ms
+mobile,original,200|200|200,2004|1952|1952,1888|1844|1844,852|809|838,903|903|903,1952
+mobile,final_deferred_css,200|200|200,1912|1940|2220,1324|1288|1188,528|454|507,1083|1083|1083,1940
