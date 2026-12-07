@@ -6,6 +6,27 @@ The live site’s largest visible element painted in **3.34 seconds on slow 4G**
 
 At the time of the measurements, the changes were local and undeployed. The live PageSpeed baseline, intermediate December 5 pass, and final December 6 matched browser comparison are labelled separately below. The final candidate improves the repeated priority-page results, while the all-route median largest paint remains flat.
 
+## Focused first-view follow-up — December 6
+
+The broad performance work was released as commit `38538d2`. Its critical hero images were already requested early, but several full backgrounds still appeared after the dark page shell. On a slow 4G Contact probe, the mobile stage artwork request started at 0.29 s, ended at 3.35 s, and became the largest paint at 3.76 s. Preloading alone cannot make the full image appear while it is still downloading.
+
+We tried a very small inline preview behind the unchanged full artwork on Contact, Weddings and the cost guide. Repeated mobile largest-paint medians were **3.632 → 3.696 s**, **4.148 → 4.200 s**, and **4.020 → 4.120 s**, respectively, for released build → broad preview experiment. That experiment increased observed long-task blocking on all three. Contact's visual gain was subtle, and Weddings' separate hero photo remained a more conspicuous late item. Those two previews and the cost guide desktop preview were discarded.
+
+The narrowed change affects **only the mobile cost guide** at widths up to 800 px. Its CSS embeds a 1,700-byte WebP preview behind the same preloaded, full-resolution AVIF. The sharp artwork covers the soft preview when it finishes. A direct browser capture around 1.94 s shows the released page's blank dark artwork area and the candidate's recognizable collage. [The first-frame comparison](cost-guide-mobile-preview-proof.jpg) places released on the left and candidate on the right. The image is small evidence of the timing difference; use the full page on a phone to judge the transition's appearance.
+
+The released build and narrowed production build ran in the same temporary Vercel sandbox, with fresh browser contexts and identical profiles: mobile 390 × 844 at 2× pixels, 1.6 Mbps download, 150 ms latency and 4× CPU slowdown; desktop 1440 × 900, 8 Mbps, 40 ms and native CPU. Each route returned HTTP 200. Three-run medians on the cost guide:
+
+| Browser observation | Released → narrowed candidate, mobile | Released → narrowed candidate, desktop |
+|---|---:|---:|
+| First contentful paint | 1.336 → 1.272 s | 0.816 → 0.756 s |
+| Largest paint | 4.020 → 4.032 s | 1.576 → 1.504 s |
+| Observed long-task blocking | 645 → 550 ms | 118 → 81 ms |
+| Reported Resource Timing transfer | 673 → 675 KiB | 855 → 857 KiB |
+
+The **12 ms mobile largest-paint difference is noise** at this sample size. This change improves the visible first frame, not full-image delivery. The approximately 2 KiB transfer increase is the preview in CSS. Long-task blocking is the observed sum above 50 ms, not Lighthouse TBT. No weak-reception physical-phone timing or visitor field data was collected for this follow-up.
+
+One interleaved retest produced zero or late paint entries because an orphaned old Next server served HTML pointing to CSS removed during the rebuild. Those samples were rejected. After killing the stale process, the replacement server returned HTTP 200 stylesheets, the hero background computed correctly, and the clean run above was taken. The exact narrowed local tree passed the production build, TypeScript, ESLint and all 161 unit tests. Contact and Weddings CSS are byte-identical to the released commit.
+
 ## Release decision — December 6, after phone check
 
 **Proceed with a controlled release.** The earlier hold statements below record the conservative gates at the time of those runs; this decision supersedes them. The exact performance candidate passed the production build, lint, type checking, 156 unit tests, the corrected Weddings layout at six widths, and the selected availability and responsive interaction checks. Home and Reviews still miss strict scroll/long-task budgets, but their original build missed those same budgets and the candidate materially improves the measured traces. The delayed desktop success view is a visible checking state followed by the correct result, and making its code eager worsened the Home first view in a matched experiment. These are known tradeoffs rather than a reason to keep every measured improvement undeployed.
